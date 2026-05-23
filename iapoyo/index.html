@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IApoyo</title>
+
+    <style>
+
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f2f2f2;
+            margin: 0;
+            padding: 0;
+        }
+
+        header{
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        nav{
+            background-color: #34495e;
+            padding: 10px;
+            text-align: center;
+        }
+
+        nav a{
+            color: white;
+            text-decoration: none;
+            margin: 15px;
+            font-weight: bold;
+        }
+
+        nav a:hover{
+            color: yellow;
+        }
+
+        section{
+            background-color: white;
+            margin: 20px;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        h2{
+            color: #2c3e50;
+            text-align: center;
+        }
+
+        p{
+            font-size: 18px;
+            line-height: 1.5;
+        }
+
+        ul{
+            font-size: 18px;
+        }
+
+        img{
+            width: 700px;
+            display: block;
+            margin: auto;
+            border-radius: 15px;
+        }
+
+        video{
+            width: 700px;
+            display: block;
+            margin: auto;
+            border-radius: 15px;
+        }
+
+        .pregunta{
+            background-color: #dfe6e9;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        button{
+            background-color: #2c3e50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover{
+            background-color: #1abc9c;
+        }
+
+        #resultado{
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        footer{
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 20px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+    <header>
+
+        <h1>IApoyo</h1>
+
+        <p>
+            Plataforma digital de apoyo y orientación para personas
+            con problemas de ludopatía
+        </p>
+
+    </header>
+
+    <!-- MENÚ -->
+    <nav>
+
+        <a href="#problema">Problema</a>
+        <a href="#objetivo">Objetivo</a>
+        <a href="#video">Video</a>
+        <a href="#evaluacion">Evaluación</a>
+
+    </nav>
+
+    <!-- PROBLEMA -->
+    <section id="problema">
+
+        <h2>¿Qué es la ludopatía?</h2>
+
+        <p>
+            La ludopatía es una adicción relacionada con el juego y las apuestas.
+            Muchas personas continúan apostando aunque tengan problemas
+            económicos, familiares y emocionales.
+        </p>
+
+        <p>
+            El proyecto IApoyo busca ayudar a las personas mediante
+            información, prevención y acompañamiento digital.
+        </p>
+
+        <!-- IMAGEN -->
+        <img src="iapoyo.png.jpeg" alt="Imagen IApoyo">
+
+    </section>
+
+    <!-- OBJETIVO -->
+    <section id="objetivo">
+
+        <h2>Objetivo del Proyecto</h2>
+
+        <p>
+            Crear una plataforma web que brinde apoyo y orientación
+            a personas afectadas por la ludopatía mediante recursos
+            educativos y herramientas digitales.
+        </p>
+
+        <ul>
+            <li>Informar sobre los riesgos del juego.</li>
+            <li>Promover la prevención.</li>
+            <li>Ayudar a identificar señales de adicción.</li>
+            <li>Ofrecer orientación digital.</li>
+        </ul>
+
+    </section>
+
+    <!-- VIDEO -->
+    <section id="video">
+
+        <h2>Video Informativo</h2>
+
+        <video controls>
+
+            <source src="WhatsApp Video 2026-05-19 at 5.01.04 PM.mp4" type="video/mp4">
+
+            Tu navegador no soporta videos.
+
+        </video>
+
+    </section>
+
+    <!-- ACTIVIDAD -->
+    <section id="evaluacion">
+
+        <h2>Actividad Interactiva</h2>
+
+        <div class="pregunta">
+
+            <p>
+                <b>
+                    ¿La ludopatía puede afectar la salud mental
+                    y la economía de una persona?
+                </b>
+            </p>
+
+            <input type="radio" name="respuesta" value="correcta">
+            Sí
+
+            <br><br>
+
+            <input type="radio" name="respuesta" value="incorrecta">
+            No
+
+            <br><br>
+
+            <button onclick="verificar()">
+                Verificar respuesta
+            </button>
+
+            <p id="resultado"></p>
+
+        </div>
+
+    </section>
+
+    <!-- PIE -->
+    <footer>
+
+        <p>
+            Proyecto IApoyo - Universidad de San Buenaventura
+        </p>
+
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        function verificar(){
+
+            let respuestas =
+            document.getElementsByName("respuesta");
+
+            let resultado =
+            document.getElementById("resultado");
+
+            for(let i = 0; i < respuestas.length; i++){
+
+                if(respuestas[i].checked){
+
+                    if(respuestas[i].value == "correcta"){
+
+                        resultado.innerHTML =
+                        "✅ Correcto. La ludopatía sí puede afectar la salud mental y económica.";
+
+                    }else{
+
+                        resultado.innerHTML =
+                        "❌ Incorrecto. Intenta nuevamente.";
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
